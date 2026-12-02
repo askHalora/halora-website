@@ -248,6 +248,15 @@ function tr(){var ar=lang==='ar';for(var k in PH){var el=document.querySelector(
  document.querySelectorAll('select option').forEach(function(o){var t=o.dataset.en;o.textContent=ar&&OP[t]?OP[t]:t})}
 var _al=applyLang;applyLang=function(){_al();tr()};tr();})();
 
+;(function(){/* Usage limits per package (add-only). Prices unchanged. */
+var L=EGY?{
+ en:{pk2h:' Includes up to 1,500 patient conversations a month. Extra: EGP 3 per conversation.',pk3h:' Includes 1,500 conversations + 300 call minutes a month. Extra: EGP 3 per conversation, EGP 6 per call minute.',pk4h:' Includes 4,000 conversations + 1,000 call minutes a month. Extra: EGP 2.5 per conversation, EGP 5 per call minute.',pkn:' A conversation is one patient chatting with Noor within 24 hours. We alert you at 80% of your limit, and you only pay extra for what you use above it.'},
+ ar:{pk2h:' يشمل حتى 1,500 محادثة مريض شهرياً. الزيادة: 3 جنيه لكل محادثة.',pk3h:' يشمل 1,500 محادثة + 300 دقيقة مكالمات شهرياً. الزيادة: 3 جنيه للمحادثة و6 جنيه للدقيقة.',pk4h:' يشمل 4,000 محادثة + 1,000 دقيقة مكالمات شهرياً. الزيادة: 2.5 جنيه للمحادثة و5 جنيه للدقيقة.',pkn:' المحادثة = مريض واحد بيتكلم مع نور خلال 24 ساعة. بننبهكم لما توصلوا 80% من الحد، وبتدفعوا الزيادة بس على اللي استخدمتوه فوق الحد.'}
+}:{
+ en:{pk2h:' Includes up to 1,500 patient conversations a month. Extra: $0.10 per conversation.',pk3h:' Includes 1,500 conversations + 300 call minutes a month. Extra: $0.10 per conversation, $0.15 per call minute.',pk4h:' Includes 4,000 conversations + 1,000 call minutes a month. Extra: $0.08 per conversation, $0.12 per call minute.',pkn:' A conversation is one patient chatting with Noor within 24 hours. We alert you at 80% of your limit, and you only pay extra for what you use above it.'},
+ ar:{pk2h:' يشمل حتى 1,500 محادثة مريض شهرياً. الزيادة: 0.10$ لكل محادثة.',pk3h:' يشمل 1,500 محادثة + 300 دقيقة مكالمات شهرياً. الزيادة: 0.10$ للمحادثة و0.15$ للدقيقة.',pk4h:' يشمل 4,000 محادثة + 1,000 دقيقة مكالمات شهرياً. الزيادة: 0.08$ للمحادثة و0.12$ للدقيقة.',pkn:' المحادثة = مريض واحد يتحدث مع نور خلال 24 ساعة. ننبّهكم عند 80% من الحد، وتدفعون الزيادة فقط على ما يتجاوزه.'}};
+for(var k in L.en){EN[k]=(EN[k]||'')+L.en[k];AR[k]=(AR[k]||'')+L.ar[k]}applyLang();})();
+
 ;(function(){var p=QP.get('plan');if(p){var r=document.querySelector('input[name=plan][value="'+p.replace(/[^a-z-]/g,'')+'"]');if(r)r.checked=true}['website','phone','reminders'].forEach(function(k){if(QP.get(k)==='yes'){var c=document.querySelector('input[name=addon_'+k+']');if(c)c.checked=true}})})();
 </script>
 </body>
